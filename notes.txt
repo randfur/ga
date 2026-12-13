@@ -1,3 +1,6 @@
+# 2026-12-13
+- Added rotateYz() and rotateZx().
+
 # 2026-11-09
 - Updated Vec3 to have setOperation() static methods and replaced inplaceOperation() methods with operation().
 

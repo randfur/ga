@@ -746,6 +746,106 @@ export class Vec3 {
   rotateXyAngle(angle) { return this.setRotateXyAngle(this, angle); }
 
   /**
+   * @param {Vec3} v
+   * @param {Vec3} r
+   * @returns {Vec3}
+   */
+  static setRotateYz(v, r) { return this.singleton.setRotateYz(v, r); }
+  /**
+   * @param {Vec3} v
+   * @param {Vec3} r
+   * @returns {Vec3}
+   */
+  setRotateYz(v, r) {
+    return this.setXyz(
+      v.x,
+      v.y * r.x - v.z * r.y,
+      v.y * r.y + v.z * r.x,
+    );
+  }
+  /**
+   * @param {Vec3} r
+   * @returns {Vec3}
+   */
+  rotateYz(r) { return this.setRotateYz(this, r); }
+
+  /**
+   * @param {Vec3} v
+   * @param {number} angle
+   * @returns {Vec3}
+   */
+  static setRotateYzAngle(v, angle) { return this.singleton.setRotateYzAngle(v, angle); }
+  /**
+   * @param {Vec3} v
+   * @param {number} angle
+   * @returns {Vec3}
+   */
+  setRotateYzAngle(v, angle) {
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    return this.setXyz(
+      v.x,
+      v.y * cos - v.z * sin,
+      v.y * sin + v.z * cos,
+    );
+  }
+  /**
+   * @param {number} angle
+   * @returns {Vec3}
+   */
+  rotateYzAngle(angle) { return this.setRotateYzAngle(this, angle); }
+
+  /**
+   * @param {Vec3} v
+   * @param {Vec3} r
+   * @returns {Vec3}
+   */
+  static setRotateZx(v, r) { return this.singleton.setRotateZx(v, r); }
+  /**
+   * @param {Vec3} v
+   * @param {Vec3} r
+   * @returns {Vec3}
+   */
+  setRotateZx(v, r) {
+    return this.setXyz(
+      v.z * r.y + v.x * r.x,
+      v.y,
+      v.z * r.x - v.x * r.y,
+    );
+  }
+  /**
+   * @param {Vec3} r
+   * @returns {Vec3}
+   */
+  rotateZx(r) { return this.setRotateXz(this, r); }
+
+  /**
+   * @param {Vec3} v
+   * @param {number} angle
+   * @returns {Vec3}
+   */
+  static setRotateZxAngle(v, angle) { return this.singleton.setRotateZxAngle(v, angle); }
+  /**
+   * @param {Vec3} v
+   * @param {number} angle
+   * @returns {Vec3}
+   */
+  setRotateZxAngle(v, angle) {
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    return this.setXyz(
+      v.z * sin + v.x * cos,
+      v.y,
+      v.z * cos - v.x * sin,
+    );
+  }
+  /**
+   * @param {number} angle
+   * @returns {Vec3}
+   */
+  rotateZxAngle(angle) { return this.setRotateZxAngle(this, angle); }
+
+  /**
    * @param {Vec3} direction
    * @param {Vec3} position
    * @param {Vec3} destination
